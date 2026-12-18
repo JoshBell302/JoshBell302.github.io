@@ -1,4 +1,8 @@
 # Changelog
+## Version 3.2.7 (December 18th 2026)
+* Moves Mario Party homepage out of "index.html" into its own page (homepage.html) to have different uses on this io site
+* Added message to Mario Party homepage to say that the database broke and the site is still under development
+
 ## Version 3.2.6 (August 2nd 2025)
 * Added Easy Coind and Star Adjustment buttons for expected in game changes
 
