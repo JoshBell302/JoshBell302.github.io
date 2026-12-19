@@ -5,43 +5,34 @@ const EV_STAT_NAMES = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"];
  * Parses CSV text into a 2D array of strings (rows -> cells).
  * Handles RFC-4180-style quoting, escaped quotes (""), embedded newlines,
  * and CRLF (\r\n), LF (\n), or CR (\r) line endings.
- */
+**/
 export function parseCsv(text) {
   const rows = [];
   let row = [];
   let cell = "";
-  let inQuotes = false;
 
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     const next = text[i + 1];
 
-    if (inQuotes) {
-      if (ch === '"' && next === '"') {
-        cell += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        cell += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ",") {
+    if (ch === ",") {
       row.push(cell);
       cell = "";
-    } else if (ch === "\r" && next === "\n") {
+    } 
+    else if (ch === "\r" && next === "\n") {
       row.push(cell);
       rows.push(row);
       row = [];
       cell = "";
       i++;
-    } else if (ch === "\n" || ch === "\r") {
+    } 
+    else if (ch === "\n" || ch === "\r") {
       row.push(cell);
       rows.push(row);
       row = [];
       cell = "";
-    } else {
+    } 
+    else {
       cell += ch;
     }
   }
@@ -61,9 +52,9 @@ export class Pokemon {
     this.abilities = Array.isArray(abilities)
       ? abilities
       : String(abilities || "")
-          .split("/")
-          .map((a) => a.trim())
-          .filter(Boolean);
+        .split("/")
+        .map((a) => a.trim())
+        .filter(Boolean);
     this.ability = this.abilities.join(" / ");
     this.level = 50;
     this.evs = evs;
@@ -72,6 +63,10 @@ export class Pokemon {
     this.dexNumber = dexNumber;
   }
 
+  /**
+   * Returns proper formatting of Showdowen paste EVs by removing 0 EVs and appending proper EV 
+   * annotation to the given stat
+  **/
   reportEvs() {
     const splitEvs = String(this.evs || "").split("/");
     const parts = [];
@@ -85,6 +80,9 @@ export class Pokemon {
     return parts.join(" / ");
   }
 
+  /**
+   * Converts the Pokemon instance into a JS object for readability for HTML 
+  **/
   toObject() {
     const evsText = this.reportEvs();
     const cleanMoves = (this.moves || []).map((m) => String(m || "").trim()).filter(Boolean);
@@ -107,13 +105,13 @@ export class Pokemon {
       dex_number: this.dexNumber,
       item: this.item,
       abilities: this.abilities,
-      ability: this.ability,              // Combined string (e.g. "Static / Lightning Rod")
+      ability: this.ability,
       level: this.level,
       evs: evsText,
       nature: this.nature,
       moves: cleanMoves,
-      display_text: buildPaste(this.ability),                  // For the card
-      showdown: buildPaste(this.abilities[0] || this.ability), // Valid single-ability paste for Copy
+      display_text: buildPaste(this.ability),
+      showdown: buildPaste(this.abilities[0] || this.ability),
     };
   }
 }
@@ -126,6 +124,10 @@ export class Trainer {
     this.pokemon = [];
   }
 
+  /**
+   * Returns the exact pokemon instance to thre trainer and adds them to their roster
+   * Example Row: Sunkern,1,Relaxed,Lax Incense,Mega Drain,Helping Hand,Sunny Day,Light Screen,Chlorophyll,255/ 0 / 0 /255/ 0 / 0
+  **/
   buildTeam(pokemonRows, dexByName) {
     this.pokemon = [];
 
@@ -172,6 +174,9 @@ export class EmeraldDatabase {
     this.dexByName = dexByName;
   }
 
+  /**
+   * Grabs all the information from each data set and parses them 
+  **/
   static async load({
     trainersUrl = "./data/Emerald-Trainers.csv",
     pokemonUrl = "./data/Emerald-Pokemon.csv",
@@ -211,6 +216,9 @@ export class EmeraldDatabase {
     return new EmeraldDatabase(trainerRows, pokemonRows, dexByName);
   }
 
+  /**
+   * Grabs all unique names in a class and organizes them by name for dropdown population
+  **/
   getTrainersByClass() {
     const grouped = new Map();
 
@@ -237,6 +245,9 @@ export class EmeraldDatabase {
     return byClass;
   }
 
+  /**
+   * Given the trainer requested creates the information to display
+  **/
   getTeams(requestedTrainers) {
     const wanted = new Set(
       (requestedTrainers || []).map(

@@ -28,7 +28,6 @@ header h2 a {
 }
 body { 
     font-family: system-ui, sans-serif; 
-    /*    max-width: 960px; */
     margin: 2rem auto; 
     padding: 0 1rem; 
     background: var(--background-color);
@@ -60,6 +59,12 @@ button.primary {
 button.primary:hover { 
     background: var(--button-highlight-color); 
 }
+.level-options {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 36px;
+}
 pre { 
     margin: 0; 
     white-space: pre-wrap; 
@@ -81,7 +86,7 @@ pre {
 }
 .grid { 
     display: grid; 
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
     gap: 1rem; 
     margin-top: 1rem; 
 }
@@ -102,6 +107,23 @@ pre {
     align-items: center; 
     font-size: 0.75rem; 
     color: var(--card-text-color); 
+}
+.card-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.pokemon-sprite {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+.card-body pre {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
 }
 .copy-btn { 
     padding: 0.5rem 0.5rem;

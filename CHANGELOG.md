@@ -1,4 +1,7 @@
 # Changelog
+## Version 4.0.1 (December 19th 2026)
+* Added cleaner formatting and images to the Battle Tower Trainer Index
+
 ## Version 4.0.0 (December 19th 2026)
 * Added Emerald Battle Tower Trainer Index project
 

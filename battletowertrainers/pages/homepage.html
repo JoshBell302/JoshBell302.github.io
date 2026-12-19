@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,191 +8,292 @@
     <link rel="icon" type="image/png" href="/battletowertrainers/images/battle_frontier_hoenn_logo.png" />
     <link rel="stylesheet" href="/battletowertrainers/styles/styles.css" />
 </head>
+
 <body>
+    <!-- Header Loader -->
     <div id="siteHeader"></div>
     <script src="/battletowertrainers/header/loadHeader.js"></script>
 
+    <!-- Trainer Selection Controls -->
     <section class="controls" aria-label="Trainer and display controls">
-    <div class="field">
-      <label for="classSelect">Trainer Class</label>
-      <select id="classSelect">
-        <option value="">Loading classes...</option>
-      </select>
-    </div>
+        <div class="field">
+            <label for="classSelect">Trainer Class</label>
+            <select id="classSelect">
+                <option value="">Loading classes...</option>
+            </select>
+        </div>
 
-    <div class="field">
-      <label for="nameSelect">Trainer Name</label>
-      <select id="nameSelect" disabled>
-        <option value="">Select a class first</option>
-      </select>
-    </div>
+        <div class="field">
+            <label for="nameSelect">Trainer Name</label>
+            <select id="nameSelect" disabled>
+                <option value="">Select a class first</option>
+            </select>
+        </div>
 
-    <div class="field">
-      <button id="fetchBtn" class="primary" type="button">Get Pokémon</button>
-    </div>
-  </section>
+        <div class="field">
+            <span class="field-label">Level</span>
+            <div class="level-options" role="radiogroup" aria-label="Pokémon Level">
+                <label class="level-toggle" for="level50Option">
+                    <input id="level50Option" type="radio" name="pokemonLevel" value="50" checked />
+                    <span>Level 50</span>
+                </label>
+                <label class="level-toggle" for="level100Option">
+                    <input id="level100Option" type="radio" name="pokemonLevel" value="100" />
+                    <span>Level 100</span>
+                </label>
+            </div>
+        </div>
 
-  <div id="status" class="status" role="status">Loading CSV data...</div>
-  <main id="results" class="grid" aria-live="polite"></main>
+        <div class="field">
+            <button id="fetchBtn" class="primary" type="button">Get Pokémon</button>
+        </div>
+    </section>
 
-  <script type="module">
-    import { EmeraldDatabase } from "/battletowertrainers/scripts/emerald-engine.js";
+    <!-- Status of Response and Results -->
+    <div id="status" class="status" role="status">Loading CSV data...</div>
+    <main id="results" class="grid" aria-live="polite"></main>
 
-    const classSelect = document.getElementById("classSelect");
-    const nameSelect = document.getElementById("nameSelect");
-    const fetchBtn = document.getElementById("fetchBtn");
-    const statusEl = document.getElementById("status");
-    const resultsEl = document.getElementById("results");
+    <script type="module">
+        import { EmeraldDatabase } from "/battletowertrainers/scripts/emerald-engine.js";
 
-    let db = null;
-    let trainersByClass = {};
-    let currentPokemon = [];
+        const classSelect = document.getElementById("classSelect");
+        const nameSelect = document.getElementById("nameSelect");
+        const levelInputs = document.querySelectorAll('input[name="pokemonLevel"]');
+        const fetchBtn = document.getElementById("fetchBtn");
+        const statusEl = document.getElementById("status");
+        const resultsEl = document.getElementById("results");
 
-    function escapeHtml(value) {
-      return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+        let db = null;
+        let trainersByClass = {};
+        let currentPokemon = [];
 
-    function formatDex(dex) {
-      const n = Number(dex);
-      return Number.isFinite(n) && n !== 9999 ? `#${String(n).padStart(3, "0")}` : "#???";
-    }
-
-    async function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return;
-      }
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-    }
-
-    function flashButton(btn, label = "Copied!") {
-      const original = btn.textContent;
-      btn.textContent = label;
-      btn.classList.add("copied");
-      setTimeout(() => {
-        btn.textContent = original;
-        btn.classList.remove("copied");
-      }, 1500);
-    }
-
-    function populateNamesForClass(trainerClass) {
-      const names = trainersByClass[trainerClass] || [];
-      if (!names.length) {
-        nameSelect.innerHTML = `<option value="">No trainers in class</option>`;
-        nameSelect.disabled = true;
-        return;
-      }
-      nameSelect.innerHTML = names
-        .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
-        .join("");
-      nameSelect.disabled = false;
-    }
-
-    function getPokedexSortedPokemon() {
-      return [...currentPokemon].sort((a, b) => {
-        const dexA = Number.isFinite(Number(a.dex_number)) ? Number(a.dex_number) : 9999;
-        const dexB = Number.isFinite(Number(b.dex_number)) ? Number(b.dex_number) : 9999;
-        return dexA - dexB || String(a.name || "").localeCompare(String(b.name || ""));
-      });
-    }
-
-    function renderResults() {
-      const list = getPokedexSortedPokemon();
-      resultsEl.innerHTML = "";
-
-      list.forEach((mon) => {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const header = document.createElement("div");
-        header.className = "card-header";
-
-        const meta = document.createElement("span");
-        meta.textContent = `${formatDex(mon.dex_number)} · ${mon.trainer_name} · ${mon.trainer_class}`;
-
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "copy-btn";
-        copyBtn.textContent = "Copy";
-        copyBtn.addEventListener("click", async () => {
-          await copyText(mon.showdown || "");
-          flashButton(copyBtn);
-        });
-
-        const pre = document.createElement("pre");
-        pre.textContent = mon.display_text || mon.showdown || "";
-
-        header.append(meta, copyBtn);
-        card.append(header, pre);
-        resultsEl.appendChild(card);
-      });
-    }
-
-    async function init() {
-      try {
-        db = await EmeraldDatabase.load({
-          trainersUrl: "/battletowertrainers/data/Emerald-Trainers.csv",
-          pokemonUrl: "/battletowertrainers/data/Emerald-Pokemon.csv",
-          pokedexUrl: "/battletowertrainers/data/Pokedex.csv",
-        });
-
-        trainersByClass = db.getTrainersByClass();
-        const classes = Object.keys(trainersByClass);
-
-        if (!classes.length) {
-          classSelect.innerHTML = `<option value="">No classes found</option>`;
-          statusEl.textContent = "No trainer classes found in CSV.";
-          return;
+        /**
+         * Created to fix certain characters in a given string to fit proper HTML formatting
+        **/
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
-        classSelect.innerHTML = classes
-          .map((tClass) => `<option value="${escapeHtml(tClass)}">${escapeHtml(tClass)}</option>`)
-          .join("");
+        /**
+         * Converts the given PokeDex value '25' with a three digit version '#025' or returns '9999' if one is not found
+        **/
+        function formatDex(dex) {
+            const n = Number(dex);
+            return Number.isFinite(n) && n !== 9999 ? `#${String(n).padStart(3, "0")}` : "#???";
+        }
 
-        populateNamesForClass(classes[0]);
-        statusEl.textContent = `Loaded ${classes.length} trainer classes.`;
-      } catch (err) {
-        classSelect.innerHTML = `<option value="">Failed to load</option>`;
-        statusEl.textContent = `Error loading CSV data: ${err.message}`;
-      }
-    }
+        /**
+         * Checks the value of level inputted from the user
+        **/
+        function getSelectedLevel() {
+            const checked = document.querySelector('input[name="pokemonLevel"]:checked');
+            return checked ? Number(checked.value) : 50;
+        }
 
-    function handleFetchTeam() {
-      if (!db || !classSelect.value || !nameSelect.value) return;
+        /**
+         * Applies the value of level inputted from the user
+        **/
+        function applySelectedLevel(text) {
+            const level = getSelectedLevel();
+            return String(text || "").replace(/^Level:\s*\d+/m, `Level: ${level}`);
+        }
 
-      const trainerClass = classSelect.value;
-      const trainerName = nameSelect.value;
+        /**
+         * Forms the URL for the Pokemon requested sprite based on the PokeDex number given from 
+         * PokeAPI
+        **/
+        function getPokemonSpriteUrl(dexNumber) {
+            const n = Number(dexNumber);
+            if (!Number.isFinite(n) || n === 9999) return "";
+            return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${n}.png`;
+        }
 
-      currentPokemon = db.getTeams([
-        { name: trainerName, trainer_class: trainerClass },
-      ]);
-      statusEl.replaceChildren(
-        document.createTextNode(
-            `Returned ${currentPokemon.length} Pokemon set(s) for ${trainerName} (${trainerClass}).`
-        ),
-        document.createElement("br"),
-        document.createTextNode(
-            "Be aware some Pokemon have more than one ability, when copying the first ability will be copied."
-        )
-        );
-    renderResults();
-    }
+        /**
+         * Adds the Pokemons selected Showdown paste to the users Clipboard
+        **/
+        async function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+        }
 
-    classSelect.addEventListener("change", () => populateNamesForClass(classSelect.value));
-    fetchBtn.addEventListener("click", handleFetchTeam);
+        /**
+         * Changes the Copy button to Copied 
+        **/
+        function flashButton(btn, label = "Copied!") {
+            const original = btn.textContent;
+            btn.textContent = label;
+            btn.classList.add("copied");
+            setTimeout(() => {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+            }, 1500);
+        }
 
-    init();
-  </script>
+        /**
+         * Given the class this function goes through and pulls all names that are associated with 
+         * the class and adds them to the Trainer Name dropdown for further selection
+        **/
+        function populateNamesForClass(trainerClass) {
+            const names = trainersByClass[trainerClass] || [];
+            if (!names.length) {
+                nameSelect.innerHTML = `<option value="">No trainers in class</option>`;
+                nameSelect.disabled = true;
+                return;
+            }
+            nameSelect.innerHTML = names
+                .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
+                .join("");
+            nameSelect.disabled = false;
+        }
+
+        /**
+         * Returns the Pokemon list into one sorted y PokeDex number 
+        **/
+        function getPokedexSortedPokemon() {
+            return [...currentPokemon].sort((a, b) => {
+                const dexA = Number.isFinite(Number(a.dex_number)) ? Number(a.dex_number) : 9999;
+                const dexB = Number.isFinite(Number(b.dex_number)) ? Number(b.dex_number) : 9999;
+                return dexA - dexB || String(a.name || "").localeCompare(String(b.name || ""));
+            });
+        }
+
+        /**
+         * Renders everything on the screen
+        **/
+        function renderResults() {
+            const list = getPokedexSortedPokemon();
+            resultsEl.innerHTML = "";
+
+            list.forEach((mon) => {
+                // Create elements and variables for the display card
+                const card = document.createElement("article");
+                card.className = "card";
+                const header = document.createElement("div");
+                header.className = "card-header";
+                const meta = document.createElement("span");
+                meta.textContent = `${formatDex(mon.dex_number)} · ${mon.trainer_name} · ${mon.trainer_class}`;
+                const copyBtn = document.createElement("button");
+                copyBtn.type = "button";
+                copyBtn.className = "copy-btn";
+                copyBtn.textContent = "Copy";
+                header.append(meta, copyBtn);
+                const body = document.createElement("div");
+                body.className = "card-body";
+
+                // Add Copy Button Listener
+                copyBtn.addEventListener("click", async () => {
+                    await copyText(applySelectedLevel(mon.showdown || ""));
+                    flashButton(copyBtn);
+                });
+
+                // Grab the Pokemons sprite and if one if found then add it to the card
+                const spriteUrl = getPokemonSpriteUrl(mon.dex_number);
+                if (spriteUrl) {
+                    const img = document.createElement("img");
+                    img.className = "pokemon-sprite";
+                    img.src = spriteUrl;
+                    img.alt = mon.name || "Pokémon sprite";
+                    img.loading = "lazy";
+                    img.onerror = () => {
+                        img.style.display = "none";
+                    };
+                    body.appendChild(img);
+                }
+
+                // Add Showdown paste information to the card and append card to results
+                const pre = document.createElement("pre");
+                pre.textContent = applySelectedLevel(mon.display_text || mon.showdown || "");
+                body.appendChild(pre);
+                card.append(header, body);
+                resultsEl.appendChild(card);
+            });
+        }
+
+        /**
+         * Parses through the data CSV files and groups up the trainers to be selected in the 
+         * dropdown
+        **/
+        async function init() {
+            try {
+                // Initialize the emerald-engine
+                db = await EmeraldDatabase.load({
+                    trainersUrl: "/battletowertrainers/data/Emerald-Trainers.csv",
+                    pokemonUrl: "/battletowertrainers/data/Emerald-Pokemon.csv",
+                    pokedexUrl: "/battletowertrainers/data/Pokedex.csv",
+                });
+
+                // Grab trainers classes
+                trainersByClass = db.getTrainersByClass();
+                const classes = Object.keys(trainersByClass);
+                if (!classes.length) {
+                    classSelect.innerHTML = `<option value="">No classes found</option>`;
+                    statusEl.textContent = "No trainer classes found in CSV.";
+                    return;
+                }
+
+                // With full list of trainers add them to the dropdown
+                classSelect.innerHTML = classes
+                    .map((tClass) => `<option value="${escapeHtml(tClass)}">${escapeHtml(tClass)}</option>`)
+                    .join("");
+                populateNamesForClass(classes[0]);
+                statusEl.textContent = `Loaded ${classes.length} trainer classes.`;
+            } catch (err) {
+                classSelect.innerHTML = `<option value="">Failed to load</option>`;
+                statusEl.textContent = `Error loading CSV data: ${err.message}`;
+            }
+        }
+
+        /**
+         * When clicking "Get Pokemon" using the information inputted by the palyer the Pokemon are
+         * then pulled organized, selected, and displayed
+        **/
+        function handleFetchTeam() {
+            if (!db || !classSelect.value || !nameSelect.value) return;
+
+            const trainerClass = classSelect.value;
+            const trainerName = nameSelect.value;
+
+            currentPokemon = db.getTeams([
+                { name: trainerName, trainer_class: trainerClass },
+            ]);
+            statusEl.replaceChildren(
+                document.createTextNode(
+                    `Returned ${currentPokemon.length} Pokemon set(s) for ${trainerName} (${trainerClass}) at Level ${getSelectedLevel()}.`
+                ),
+                document.createElement("br"),
+                document.createTextNode(
+                    "Be aware some Pokemon have more than one ability, when copying the first ability will be copied."
+                )
+            );
+            renderResults();
+        }
+
+        classSelect.addEventListener("change", () => populateNamesForClass(classSelect.value));
+        fetchBtn.addEventListener("click", handleFetchTeam);
+        levelInputs.forEach((input) => {
+            input.addEventListener("change", () => {
+                if (currentPokemon.length) {
+                    handleFetchTeam();
+                }
+            });
+        });
+
+        init();
+    </script>
 </body>
+
 </html>
