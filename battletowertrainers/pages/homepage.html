@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokemon Emerald Battle Tower Trainer Index</title>
+    <link rel="icon" type="image/png" href="/battletowertrainers/images/battle_frontier_hoenn_logo.png" />
+    <link rel="stylesheet" href="/battletowertrainers/styles/styles.css" />
+</head>
+<body>
+    <div id="siteHeader"></div>
+    <script src="/battletowertrainers/header/loadHeader.js"></script>
+
+    <section class="controls" aria-label="Trainer and display controls">
+    <div class="field">
+      <label for="classSelect">Trainer Class</label>
+      <select id="classSelect">
+        <option value="">Loading classes...</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="nameSelect">Trainer Name</label>
+      <select id="nameSelect" disabled>
+        <option value="">Select a class first</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <button id="fetchBtn" class="primary" type="button">Get Pokémon</button>
+    </div>
+  </section>
+
+  <div id="status" class="status" role="status">Loading CSV data...</div>
+  <main id="results" class="grid" aria-live="polite"></main>
+
+  <script type="module">
+    import { EmeraldDatabase } from "/battletowertrainers/scripts/emerald-engine.js";
+
+    const classSelect = document.getElementById("classSelect");
+    const nameSelect = document.getElementById("nameSelect");
+    const fetchBtn = document.getElementById("fetchBtn");
+    const statusEl = document.getElementById("status");
+    const resultsEl = document.getElementById("results");
+
+    let db = null;
+    let trainersByClass = {};
+    let currentPokemon = [];
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDex(dex) {
+      const n = Number(dex);
+      return Number.isFinite(n) && n !== 9999 ? `#${String(n).padStart(3, "0")}` : "#???";
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    function flashButton(btn, label = "Copied!") {
+      const original = btn.textContent;
+      btn.textContent = label;
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    function populateNamesForClass(trainerClass) {
+      const names = trainersByClass[trainerClass] || [];
+      if (!names.length) {
+        nameSelect.innerHTML = `<option value="">No trainers in class</option>`;
+        nameSelect.disabled = true;
+        return;
+      }
+      nameSelect.innerHTML = names
+        .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
+        .join("");
+      nameSelect.disabled = false;
+    }
+
+    function getPokedexSortedPokemon() {
+      return [...currentPokemon].sort((a, b) => {
+        const dexA = Number.isFinite(Number(a.dex_number)) ? Number(a.dex_number) : 9999;
+        const dexB = Number.isFinite(Number(b.dex_number)) ? Number(b.dex_number) : 9999;
+        return dexA - dexB || String(a.name || "").localeCompare(String(b.name || ""));
+      });
+    }
+
+    function renderResults() {
+      const list = getPokedexSortedPokemon();
+      resultsEl.innerHTML = "";
+
+      list.forEach((mon) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+
+        const meta = document.createElement("span");
+        meta.textContent = `${formatDex(mon.dex_number)} · ${mon.trainer_name} · ${mon.trainer_class}`;
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "copy-btn";
+        copyBtn.textContent = "Copy";
+        copyBtn.addEventListener("click", async () => {
+          await copyText(mon.showdown || "");
+          flashButton(copyBtn);
+        });
+
+        const pre = document.createElement("pre");
+        pre.textContent = mon.display_text || mon.showdown || "";
+
+        header.append(meta, copyBtn);
+        card.append(header, pre);
+        resultsEl.appendChild(card);
+      });
+    }
+
+    async function init() {
+      try {
+        db = await EmeraldDatabase.load({
+          trainersUrl: "/battletowertrainers/data/Emerald-Trainers.csv",
+          pokemonUrl: "/battletowertrainers/data/Emerald-Pokemon.csv",
+          pokedexUrl: "/battletowertrainers/data/Pokedex.csv",
+        });
+
+        trainersByClass = db.getTrainersByClass();
+        const classes = Object.keys(trainersByClass);
+
+        if (!classes.length) {
+          classSelect.innerHTML = `<option value="">No classes found</option>`;
+          statusEl.textContent = "No trainer classes found in CSV.";
+          return;
+        }
+
+        classSelect.innerHTML = classes
+          .map((tClass) => `<option value="${escapeHtml(tClass)}">${escapeHtml(tClass)}</option>`)
+          .join("");
+
+        populateNamesForClass(classes[0]);
+        statusEl.textContent = `Loaded ${classes.length} trainer classes.`;
+      } catch (err) {
+        classSelect.innerHTML = `<option value="">Failed to load</option>`;
+        statusEl.textContent = `Error loading CSV data: ${err.message}`;
+      }
+    }
+
+    function handleFetchTeam() {
+      if (!db || !classSelect.value || !nameSelect.value) return;
+
+      const trainerClass = classSelect.value;
+      const trainerName = nameSelect.value;
+
+      currentPokemon = db.getTeams([
+        { name: trainerName, trainer_class: trainerClass },
+      ]);
+      statusEl.replaceChildren(
+        document.createTextNode(
+            `Returned ${currentPokemon.length} Pokemon set(s) for ${trainerName} (${trainerClass}).`
+        ),
+        document.createElement("br"),
+        document.createTextNode(
+            "Be aware some Pokemon have more than one ability, when copying the first ability will be copied."
+        )
+        );
+    renderResults();
+    }
+
+    classSelect.addEventListener("change", () => populateNamesForClass(classSelect.value));
+    fetchBtn.addEventListener("click", handleFetchTeam);
+
+    init();
+  </script>
+</body>
+</html>
