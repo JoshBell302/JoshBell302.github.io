@@ -1,4 +1,8 @@
 # Changelog
+## Version 4.1.2 (December 30th 2026)
+* Added Mario Party background image
+* Small cleanup
+
 ## Version 4.1.1 (December 30th 2026)
 * Added Navigation to Pokemon Emerald Battle Tower pages
 * Added Homepage and Damage Calc pages (not filled) to the Navigation

@@ -8,6 +8,7 @@
     --background-color: #95efff;
     --mario-red: #e52521;
     --mario-blue: #0065b3;
+    --mario-skin: #fff9c4;
     --mario-font: 'MarioFont', sans-serif;
     --button-background: #ffcc00;
     --good-cell-background: #1addff;
@@ -15,6 +16,9 @@
     --roulette-cell-width: 900px;
     --card-background:#ffffffcc;
     --card-border: #444;
+
+    --background-image-width-size: 937px; /*Rough Ratio of W to H = 1.8741*/
+    --background-image-height-size: 500px;
 
     /* Header Information */
     --sky-color: var(--mario-blue);
@@ -53,6 +57,13 @@ h1 {
 	text-align: center;
     color: #000;
 	text-shadow: 2px 2px #fff;
+}
+
+.page-title {
+    background: var(--mario-skin);
+    text-align: center;
+    padding: 1.5rem;
+    margin: 0;
 }
 
 h1 a {
@@ -215,6 +226,7 @@ h2 a:hover {
     
 .rouletteSelector {
 	display: grid;
+    padding-top: 10px;
 	grid-template-columns: var(--roulette-cell-width);
     gap: 10px;
     width: fit-content;
@@ -282,6 +294,7 @@ h2 a:hover {
     flex-wrap: wrap;
     gap: 20px;
     justify-content: center;
+    padding-top: 10px;
 }
 
 .apiCard {

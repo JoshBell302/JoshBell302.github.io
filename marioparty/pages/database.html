@@ -2,30 +2,30 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="/marioparty/styles/styles.css">
-    <link rel="icon" type="image/png" href="/marioparty/images/items/star.png"/>
-    <title>Character Dashboard</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/marioparty/styles/styles.css">
+  <link rel="icon" type="image/png" href="/marioparty/images/items/star.png" />
+  <title>Character Dashboard</title>
 </head>
 
 <body>
   <!-- Create the site header -->
-    <div id="siteHeader"></div>
-    <script src="/headers/loadHeader.js"></script>
+  <div id="siteHeader"></div>
+  <script src="/headers/loadHeader.js"></script>
 
-    <!-- Create the site navigation -->
-    <div id="siteNavigation"></div>
-    <script src="/marioparty/navigation/loadNav.js"></script>
-    <div id="headerBuffer"></div>
+  <!-- Create the site navigation -->
+  <div id="siteNavigation"></div>
+  <script src="/marioparty/navigation/loadNav.js"></script>
 
-  <h1>Database</h1>
+  <h1 class="page-title">Database</h1>
 
   <script type="module">
-    import { COIN_VALUES, addPlayer, deletePlayer, updateCoins, updateStars, 
-      addItem, deleteItem, addSession, deleteSession, 
+    import {
+      COIN_VALUES, addPlayer, deletePlayer, updateCoins, updateStars,
+      addItem, deleteItem, addSession, deleteSession,
       getAllActivePlayers, getAllActiveItems, getActiveSession
     } from "/marioparty/scripts/api.js";
-        
+
     // Button Listeners ---------------------
     // Add Player
     document.getElementById("addPlayerButton").addEventListener("click", () => {
@@ -94,7 +94,7 @@
     document.getElementById("hiddenBlockButton").addEventListener("click", () => {
       const spaces = document.getElementById("hiddenBlockInput").value;
       const resultsElement = document.getElementById("hiddenBlockResults");
-      const randomSpaceNumber = Math.floor(Math.random() * spaces)+1;
+      const randomSpaceNumber = Math.floor(Math.random() * spaces) + 1;
       resultsElement.innerHTML = `<div>Hidden Block is on Space number ${randomSpaceNumber}</div>`
     });
 
@@ -102,7 +102,7 @@
     document.getElementById("starSpaceButton").addEventListener("click", () => {
       const spaces = document.getElementById("starSpaceInput").value;
       const resultsElement = document.getElementById("starSpaceResults");
-      const randomSpaceNumber = Math.floor(Math.random() * spaces)+1;
+      const randomSpaceNumber = Math.floor(Math.random() * spaces) + 1;
       resultsElement.innerHTML = `<div>Star Space is over Blue Space number ${randomSpaceNumber}</div>`
     });
 
@@ -209,12 +209,12 @@
       console.log('Parsed players:', players);
 
       const resultsElement = document.getElementById("activePlayerResults");
-    
+
       if (players && players.results) {
         resultsElement.innerHTML = players.results.map(player =>
           `<div>${player.name} as ${player.character_name} with ID ${player.id}</div>`
         ).join("");
-      } 
+      }
       else {
         resultsElement.innerHTML = "<div>No players found</div>";
       }
@@ -226,27 +226,27 @@
       console.log('Parsed items:', items);
 
       const resultsElement = document.getElementById("activeItemsResults");
-    
+
       if (items && items.result) {
-        resultsElement.innerHTML = items.result.map(item => 
+        resultsElement.innerHTML = items.result.map(item =>
           `<div>${item.player_id} has a ${item.item_name} with ID ${item.id}</div>`
         ).join("");
-      } 
+      }
       else {
         resultsElement.innerHTML = "<div>No items found</div>";
-        }
       }
-      showActiveItems();
+    }
+    showActiveItems();
 
     async function showActiveSession() {
       const session = await getActiveSession();
       console.log('Parse session:', session);
 
       const resultsElement = document.getElementById("activeSessionResults");
-    
+
       if (session && session.result.length != 0) {
         resultsElement.innerHTML = `<div>Active Session ID of '${session.result[0].session_id}'</div>`
-      } 
+      }
       else {
         resultsElement.innerHTML = "<div>No Active Session found</div>";
       }
@@ -286,127 +286,127 @@
         console.log(`No matches found with ID ${playerId}`);
       }
     }
-    </script>
+  </script>
 
-    <div class="apiContainer">
-        <!--Add Player-->
-        <div class="apiCard">
-            <h2>Add Player</h2>
-            <div style="margin-top: 10px;">
-                <label>Name:</label>
-                <input type="text" id="addPlayerNameInput" placeholder="Enter Name">
-            </div>
-            <div style="margin-top: 5px;">
-                <label>Character:</label>
-                <input type="text" id="addPlayerCharacterInput" placeholder="Enter Character">
-            </div>
-            <div style="margin-top: 5px;">
-                <label>Session ID:</label>
-                <input type="text" id="addPlayerSessionInput" placeholder="Enter Session ID">
-            </div>
-            <button id="addPlayerButton" style="margin-top: 10px; margin-bottom: 10px;">Add Player</button>
+  <div class="apiContainer">
+    <!--Add Player-->
+    <div class="apiCard">
+      <h2>Add Player</h2>
+      <div style="margin-top: 10px;">
+        <label>Name:</label>
+        <input type="text" id="addPlayerNameInput" placeholder="Enter Name">
+      </div>
+      <div style="margin-top: 5px;">
+        <label>Character:</label>
+        <input type="text" id="addPlayerCharacterInput" placeholder="Enter Character">
+      </div>
+      <div style="margin-top: 5px;">
+        <label>Session ID:</label>
+        <input type="text" id="addPlayerSessionInput" placeholder="Enter Session ID">
+      </div>
+      <button id="addPlayerButton" style="margin-top: 10px; margin-bottom: 10px;">Add Player</button>
 
-            <div>
-                <h2>Active Players</h2>
-                <p id="activePlayerResults"></p>
-            </div>
-        </div>
-
-        <!--Add Item-->
-        <div class="apiCard">
-            <h2>Add Item</h2>
-            <div style="margin-top: 10px;">
-                <label>Player ID:</label>
-                <input type="text" id="addItemIdInput" placeholder="Enter ID">
-            </div>
-            <div style="margin-top: 5px;">
-                <label>Item Name:</label>
-                <input type="text" id="addItemNameInput" placeholder="Enter Item Name">
-            </div>
-            <div style="margin-top: 5px;">
-                <label>Session ID:</label>
-                <input type="text" id="addItemSessionInput" placeholder="Enter Session ID">
-            </div>
-            <button id="addItemButton" style="margin-top: 10px; margin-bottom: 10px;">Add Item</button>
-
-            <div>
-                <h2>Active Items</h2>
-                <p id="activeItemsResults"></p>
-            </div>
-        </div>
-
-        <!--Update Coins-->
-        <div class="apiCard">
-            <h2>Update Coins</h2>
-            <div style="margin-top: 10px;">
-                <label>Player ID:</label>
-                <input type="text" id="updateCoinsIdInput" placeholder="Enter ID">
-            </div>
-            <div style="margin-top: 5px;">
-                <label>Number:</label>
-                <input type="text" id="updateCoinsNumberInput" placeholder="Enter Number of Coins">
-            </div>
-            <button id="updateCoinsButton" style="margin-top: 10px; margin-bottom: 10px;">Update Coins</button>
-        </div>
-
-        <!--Update Stars-->
-        <div class="apiCard">
-            <h2>Update Stars</h2>
-            <div style="margin-top: 10px;">
-                <label>Player ID:</label>
-                <input type="text" id="updateStarsIdInput" placeholder="Enter ID">
-            </div>
-            <div style="margin-top: 5px;">
-                <label>Number:</label>
-                <input type="text" id="updateStarsNumberInput" placeholder="Enter Number of Stars">
-            </div>
-            <button id="updateStarsButton" style="margin-top: 10px; margin-bottom: 10px;">Update Stars</button>
-        </div>
-
-        <!--Delete Player-->
-        <div class="apiCard">
-            <h2>Delete Player</h2>
-            <div style="margin-top: 10px;">
-                <label>Player ID:</label>
-                <input type="text" id="deletePlayerInput" placeholder="Enter ID">
-            </div>
-            <button id="deletePlayerButton" style="margin-top: 10px; margin-bottom: 10px;">Delete Player</button>
-        </div>
-
-        <!--Delete Item-->
-        <div class="apiCard">
-            <h2>Delete Item</h2>
-            <div style="margin-top: 10px;">
-                <label>Item ID:</label>
-                <input type="text" id="deleteItemInput" placeholder="Enter ID">
-            </div>
-            <button id="deleteItemButton" style="margin-top: 10px; margin-bottom: 10px;">Delete Item</button>
-        </div>
-
-        <!--Add Session-->
-        <div class="apiCard">
-            <h2>Add Session</h2>
-            <div style="margin-top: 10px;">
-                <label>Session ID:</label>
-                <input type="text" id="addSessionInput" placeholder="Enter ID">
-            </div>
-            <button id="addSessionButton" style="margin-top: 10px; margin-bottom: 10px;">Add Session</button>
-            
-            <div>
-                <h2>Active Session</h2>
-                <p id="activeSessionResults"></p>
-            </div>
-        </div>
-
-        <!--Delete Session-->
-        <div class="apiCard">
-            <h2>Delete Session</h2>
-            <button id="deleteSessionButton" style="margin-top: 10px; margin-bottom: 10px;">Delete Session</button>
-        </div>
+      <div>
+        <h2>Active Players</h2>
+        <p id="activePlayerResults"></p>
+      </div>
     </div>
 
-    <!-- Easy Coin and Star Updates -->
-   <div class="apiContainer" style="margin-top: 20px">
+    <!--Add Item-->
+    <div class="apiCard">
+      <h2>Add Item</h2>
+      <div style="margin-top: 10px;">
+        <label>Player ID:</label>
+        <input type="text" id="addItemIdInput" placeholder="Enter ID">
+      </div>
+      <div style="margin-top: 5px;">
+        <label>Item Name:</label>
+        <input type="text" id="addItemNameInput" placeholder="Enter Item Name">
+      </div>
+      <div style="margin-top: 5px;">
+        <label>Session ID:</label>
+        <input type="text" id="addItemSessionInput" placeholder="Enter Session ID">
+      </div>
+      <button id="addItemButton" style="margin-top: 10px; margin-bottom: 10px;">Add Item</button>
+
+      <div>
+        <h2>Active Items</h2>
+        <p id="activeItemsResults"></p>
+      </div>
+    </div>
+
+    <!--Update Coins-->
+    <div class="apiCard">
+      <h2>Update Coins</h2>
+      <div style="margin-top: 10px;">
+        <label>Player ID:</label>
+        <input type="text" id="updateCoinsIdInput" placeholder="Enter ID">
+      </div>
+      <div style="margin-top: 5px;">
+        <label>Number:</label>
+        <input type="text" id="updateCoinsNumberInput" placeholder="Enter Number of Coins">
+      </div>
+      <button id="updateCoinsButton" style="margin-top: 10px; margin-bottom: 10px;">Update Coins</button>
+    </div>
+
+    <!--Update Stars-->
+    <div class="apiCard">
+      <h2>Update Stars</h2>
+      <div style="margin-top: 10px;">
+        <label>Player ID:</label>
+        <input type="text" id="updateStarsIdInput" placeholder="Enter ID">
+      </div>
+      <div style="margin-top: 5px;">
+        <label>Number:</label>
+        <input type="text" id="updateStarsNumberInput" placeholder="Enter Number of Stars">
+      </div>
+      <button id="updateStarsButton" style="margin-top: 10px; margin-bottom: 10px;">Update Stars</button>
+    </div>
+
+    <!--Delete Player-->
+    <div class="apiCard">
+      <h2>Delete Player</h2>
+      <div style="margin-top: 10px;">
+        <label>Player ID:</label>
+        <input type="text" id="deletePlayerInput" placeholder="Enter ID">
+      </div>
+      <button id="deletePlayerButton" style="margin-top: 10px; margin-bottom: 10px;">Delete Player</button>
+    </div>
+
+    <!--Delete Item-->
+    <div class="apiCard">
+      <h2>Delete Item</h2>
+      <div style="margin-top: 10px;">
+        <label>Item ID:</label>
+        <input type="text" id="deleteItemInput" placeholder="Enter ID">
+      </div>
+      <button id="deleteItemButton" style="margin-top: 10px; margin-bottom: 10px;">Delete Item</button>
+    </div>
+
+    <!--Add Session-->
+    <div class="apiCard">
+      <h2>Add Session</h2>
+      <div style="margin-top: 10px;">
+        <label>Session ID:</label>
+        <input type="text" id="addSessionInput" placeholder="Enter ID">
+      </div>
+      <button id="addSessionButton" style="margin-top: 10px; margin-bottom: 10px;">Add Session</button>
+
+      <div>
+        <h2>Active Session</h2>
+        <p id="activeSessionResults"></p>
+      </div>
+    </div>
+
+    <!--Delete Session-->
+    <div class="apiCard">
+      <h2>Delete Session</h2>
+      <button id="deleteSessionButton" style="margin-top: 10px; margin-bottom: 10px;">Delete Session</button>
+    </div>
+  </div>
+
+  <!-- Easy Coin and Star Updates -->
+  <div class="apiContainer" style="margin-top: 20px">
     <!--Coin Updates-->
     <div class="apiCard">
       <h2>List of Coin Updates</h2>
@@ -414,22 +414,22 @@
         <label>Player ID:</label>
         <input type="text" id="listOfUpdateCoinsIdInput" placeholder="Player ID">
       </div>
-        <button id="blueSpace" style="margin-top: 10px; margin-bottom: 10px;">Blue Space</button>
-        <button id="redSpace" style="margin-top: 10px; margin-bottom: 10px;">Red Space</button>
-        <button id="soloMinigame1" style="margin-top: 10px; margin-bottom: 10px;">Solo Minigame 1st</button>
-        <button id="soloMinigame2" style="margin-top: 10px; margin-bottom: 10px;">Solo Minigame 2nd</button>
-        <button id="soloMinigame3to7" style="margin-top: 10px; margin-bottom: 10px;">Solo Minigame 3rd - 7th</button>
-        <button id="soloMinigame8" style="margin-top: 10px; margin-bottom: 10px;">Solo Minigame 8th+</button>
-        <button id="teamMinigameWin" style="margin-top: 10px; margin-bottom: 10px;">Team Minigame Win</button>
-        <button id="teamMinigameLoss" style="margin-top: 10px; margin-bottom: 10px;">Team Minigame Loss</button>
-        <button id="buyStar" style="margin-top: 10px; margin-bottom: 10px;">Buy Star</button>
-        <button id="buyGoldenPipe" style="margin-top: 10px; margin-bottom: 10px;">Buy Golden Pipe</button>
-        <button id="buyDoubleDice" style="margin-top: 10px; margin-bottom: 10px;">Buy Double Dice</button>
-        <button id="buyMirror" style="margin-top: 10px; margin-bottom: 10px;">Buy Mirror</button>
-        <button id="booCoinGain" style="margin-top: 10px; margin-bottom: 10px;">Boo Coin Gain</button>
-        <button id="booCoinLoss" style="margin-top: 10px; margin-bottom: 10px;">Boo Coin Loss</button>
-        <button id="booStarBuy" style="margin-top: 10px; margin-bottom: 10px;">Boo Star Buy</button>
-        <button id="hiddenBlockCoins" style="margin-top: 10px; margin-bottom: 10px;">Hidden Block</button>
+      <button id="blueSpace" style="margin-top: 10px; margin-bottom: 10px;">Blue Space</button>
+      <button id="redSpace" style="margin-top: 10px; margin-bottom: 10px;">Red Space</button>
+      <button id="soloMinigame1" style="margin-top: 10px; margin-bottom: 10px;">Solo Minigame 1st</button>
+      <button id="soloMinigame2" style="margin-top: 10px; margin-bottom: 10px;">Solo Minigame 2nd</button>
+      <button id="soloMinigame3to7" style="margin-top: 10px; margin-bottom: 10px;">Solo Minigame 3rd - 7th</button>
+      <button id="soloMinigame8" style="margin-top: 10px; margin-bottom: 10px;">Solo Minigame 8th+</button>
+      <button id="teamMinigameWin" style="margin-top: 10px; margin-bottom: 10px;">Team Minigame Win</button>
+      <button id="teamMinigameLoss" style="margin-top: 10px; margin-bottom: 10px;">Team Minigame Loss</button>
+      <button id="buyStar" style="margin-top: 10px; margin-bottom: 10px;">Buy Star</button>
+      <button id="buyGoldenPipe" style="margin-top: 10px; margin-bottom: 10px;">Buy Golden Pipe</button>
+      <button id="buyDoubleDice" style="margin-top: 10px; margin-bottom: 10px;">Buy Double Dice</button>
+      <button id="buyMirror" style="margin-top: 10px; margin-bottom: 10px;">Buy Mirror</button>
+      <button id="booCoinGain" style="margin-top: 10px; margin-bottom: 10px;">Boo Coin Gain</button>
+      <button id="booCoinLoss" style="margin-top: 10px; margin-bottom: 10px;">Boo Coin Loss</button>
+      <button id="booStarBuy" style="margin-top: 10px; margin-bottom: 10px;">Boo Star Buy</button>
+      <button id="hiddenBlockCoins" style="margin-top: 10px; margin-bottom: 10px;">Hidden Block</button>
     </div>
     <!--Star Updates-->
     <div class="apiCard">
@@ -438,8 +438,8 @@
         <label>Player ID:</label>
         <input type="text" id="listOfUpdateStarsIdInput" placeholder="Player ID">
       </div>
-        <button id="gainStar" style="margin-top: 10px; margin-bottom: 10px;">Gain a Star</button>
-        <button id="loseStar" style="margin-top: 10px; margin-bottom: 10px;">Lose a Star</button>
+      <button id="gainStar" style="margin-top: 10px; margin-bottom: 10px;">Gain a Star</button>
+      <button id="loseStar" style="margin-top: 10px; margin-bottom: 10px;">Lose a Star</button>
     </div>
     <!--Red Space-->
     <!--Hidden Block-->
@@ -457,38 +457,38 @@
     <!--Boo Loss-->
 
 
-  <!-- For In-Game Secrets -->
-   <div class="apiContainer" style="margin-top: 20px">
-    <!--Hidden Block-->
-    <div class="apiCard">
-      <h2>Hidden Block</h2>
-      <div style="margin-top: 10px;">
-        <label>Number of Total Spaces:</label>
-        <input type="text" id="hiddenBlockInput" placeholder="Number of Total Spaces">
-      </div>
+    <!-- For In-Game Secrets -->
+    <div class="apiContainer" style="margin-top: 20px">
+      <!--Hidden Block-->
+      <div class="apiCard">
+        <h2>Hidden Block</h2>
+        <div style="margin-top: 10px;">
+          <label>Number of Total Spaces:</label>
+          <input type="text" id="hiddenBlockInput" placeholder="Number of Total Spaces">
+        </div>
         <button id="hiddenBlockButton" style="margin-top: 10px; margin-bottom: 10px;">Find Hidden Block Space</button>
-            
-      <div>
-        <h2>Current Location of Hidden Block</h2>
-        <p id="hiddenBlockResults"></p>
-      </div>
-    </div>
 
-    <!--Star Space-->
-    <div class="apiCard">
-      <h2>Star Space</h2>
-      <div style="margin-top: 10px;">
-        <label>Number of Blue Spaces:</label>
-        <input type="text" id="starSpaceInput" placeholder="Number of Blue Spaces">
+        <div>
+          <h2>Current Location of Hidden Block</h2>
+          <p id="hiddenBlockResults"></p>
+        </div>
       </div>
+
+      <!--Star Space-->
+      <div class="apiCard">
+        <h2>Star Space</h2>
+        <div style="margin-top: 10px;">
+          <label>Number of Blue Spaces:</label>
+          <input type="text" id="starSpaceInput" placeholder="Number of Blue Spaces">
+        </div>
         <button id="starSpaceButton" style="margin-top: 10px; margin-bottom: 10px;">Find Star Space</button>
-            
-      <div>
-        <h2>Location of Star Space</h2>
-        <p id="starSpaceResults"></p>
+
+        <div>
+          <h2>Location of Star Space</h2>
+          <p id="starSpaceResults"></p>
+        </div>
       </div>
     </div>
-   </div>
 
 </body>
 

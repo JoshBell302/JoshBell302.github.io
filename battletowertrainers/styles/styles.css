@@ -27,13 +27,7 @@
     --copied-button-text-color: #a7f3d0;
     --dropdown-text-color: #f8fafc; 
 
-    --header-overlay-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cline x1='10' y1='32' x2='54' y2='32' stroke='%23ffffff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23162a44' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E");
-      --header-overlay-opacity: 0.18;
-      --header-overlay-repeat: repeat;
-      --header-overlay-size: 64px 64px;
-      --header-overlay-position: center;
-      --header-overlay-z: 0;
-      --hills-z: 1;
+    --background-image-size: 980px;
 }
 
 .header-logo {
@@ -47,17 +41,18 @@
     letter-spacing: 0.05em;
 }
 
-h1 {
+.tool h1 {
     text-align: center;
+    padding: 1.5rem;
+    background: var(--sky-color);
+    margin: 0;
 }
 
 .tool {
-    position: relative; /* NEW: anchors the Rayquaza background layer */
-    min-height: 960px;
-    isolation: isolate; /* NEW: keeps z-index: 0 contained inside .tool */
+    position: relative;
+    min-height: var(--background-image-size);
 }
 
-/* NEW: Low-opacity Rayquaza backdrop behind .tool children */
 .tool::before {
     content: "";
     position: absolute;
@@ -65,16 +60,12 @@ h1 {
     background-image: url("/battletowertrainers/images/rayquaza.png");
     background-repeat: no-repeat;
     background-position: center top;
-    background-size: 960px 960px;
+    background-size: var(--background-image-size) var(--background-image-size);
     opacity: 0.14;
-    pointer-events: none;
-    z-index: 0;
 }
 
-/* NEW: Keep Homepage heading, article, and cards above Rayquaza */
 .tool > * {
     position: relative;
-    z-index: 1;
 }
 
 body { 
@@ -92,7 +83,7 @@ hr {
     width: 100%;
 }
 label { 
-    font-size: 1.2rem; 
+    font-size: 1.25rem; 
     color: var(--card-text-color); 
 }
 select, button { 
@@ -102,7 +93,7 @@ select, button {
     border: 2px solid var(--card-border-color); 
     background: var(--card-color);
     color: var(--dropdown-text-color); 
-    font-size: 0.95rem; 
+    font-size: 1.5rem; 
 }
 button.primary { 
     font-family: "emeraldFont"; 
@@ -138,6 +129,7 @@ pre {
     align-items: end; 
 }
 .field { 
+    font-size: 1.25rem;
     display: flex; 
     flex-direction: column; 
     gap: 0.3rem; 
@@ -164,6 +156,10 @@ pre {
     max-width: 725px; 
     text-align: center; 
     margin: 1.5rem auto;
+}
+
+.header-buffer {
+    background: var(--sky-color);
 }
 
 .card { 
