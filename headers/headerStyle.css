@@ -1,0 +1,126 @@
+@font-face {
+  font-family: 'headerFont';
+  src: url("/headers/Zodiak-ExtraboldItalic.otf") format("opentype");
+}
+
+/* 
+  To have uniqueness to the base of the header below needs to be added 
+  to each CSS page to be adjusted.
+  To make a a Pallete use Google's Gemini's with the Analogous setting 
+  by giving a base color to get the idea set
+  https://rb.gy/101bff 
+
+    @import url(/headers/headerStyle.css);
+
+    :root {
+        Header Information
+        --sky-color: #AAA;
+        --hill-back-color: #BBB;
+        --hill-mid-color: #CCC;
+        --hill-front-color: #DDD;
+        --header-text-color: #f8fafc;
+        --header-title-text-color: #ffffff;
+        --title: "PAGE TITLE HERE";
+        --icon-source: url();
+    }
+
+    .header-logo {
+        background-image: var(--icon-source);
+        background-size: contain;
+    }
+
+    .header-title::after {
+        content: var(--title);
+        color: var(--header-title-text-color);
+    }
+*/
+
+header {
+	width: 100%;
+	box-sizing: border-box;
+	background-color: var(--header-color);
+	color: white;
+	text-align: center;
+}
+header h1 a {
+    font-family: "headerFont";
+    font-size: 4.0rem;
+    color: var(--header-text-color);
+    text-decoration: none;
+}
+header h2 {
+    font-family: "headerFont";
+    font-size: 1.0rem;
+    color: var(--header-text-color);
+    text-decoration: none;
+    padding-top: 20px;
+}
+
+.hills-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--sky-color);
+    color: var(--header-text-color);
+    overflow: hidden;
+}
+.hills-header-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+.hill-back {
+    fill: var(--hill-back-color);
+}
+.hill-mid {
+    fill: var(--hill-mid-color);
+}
+.hill-front {
+    fill: var(--hill-front-color);
+}
+
+.header-content {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 20px 28px;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.header-website-title {
+    display:flex;
+    align-items: flex-start;
+    justify-self: center;
+}
+
+.header-logo-and-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.75rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.header-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+a {
+	transition: 0.2s ease;
+	text-decoration: none;
+}
+
+a:hover {
+	text-shadow: 5px 5px 0 #000;
+}

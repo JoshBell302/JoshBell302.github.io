@@ -1,41 +1,50 @@
+@import url(/headers/headerStyle.css);
 @font-face {
   font-family: 'marioFont';
   src: url('SuperMario256.ttf') format('truetype');
 }
 
 :root {
-  --background-color: #95efff;
-  --mario-red: #e52521;
-  --mario-blue: #0065b3;
-  --mario-skin: #fff9c4;
-  --mario-font: 'MarioFont', sans-serif;
-  --button-background: #ffcc00;
-  --good-cell-background: #1addff;
-  --good-cell-border: gold;
-  --roulette-cell-width: 900px;
-  --card-background:#ffffffcc;
-  --card-border: #444;
+    --background-color: #95efff;
+    --mario-red: #e52521;
+    --mario-blue: #0065b3;
+    --mario-font: 'MarioFont', sans-serif;
+    --button-background: #ffcc00;
+    --good-cell-background: #1addff;
+    --good-cell-border: gold;
+    --roulette-cell-width: 900px;
+    --card-background:#ffffffcc;
+    --card-border: #444;
+
+    /* Header Information */
+    --sky-color: var(--mario-blue);
+    --hill-back-color: #1e5c01 ;
+    --hill-mid-color: #3BB900;
+    --hill-front-color: #4dd604;
+    --header-text-color: #f8fafc;
+    --header-title-text-color: #ffffff;
+    --title: "Mario Party Tool";
+    --icon-source: url(/marioparty/images/items/star.png);
+}
+
+/* Unique Header Styles */
+.header-title::after {
+    content: var(--title);
+    color: var(--header-title-text-color);
+}
+
+.header-logo {
+    background-image: var(--icon-source);
+    background-size: contain;
 }
 
 /* Global Styles */
-header {
-	width: 100%;
-	box-sizing: border-box;
-	background-color: var(--mario-red);
-	color: white;
-	text-align: center;
-	padding: 40px 0;
-	font-family: var(--mario-font);
-	font-size: 48px;
-	box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-}
-
 body {
-  background-color: var(--background-color);
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  text-align: center;
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    text-align: center;
 }
 
 h1 {
@@ -65,7 +74,7 @@ h2 {
 nav {
 	width: 100%;
 	padding: 20px;
-	background-color: var(--mario-skin);
+	background-color: var(--mario-red);
 	box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -103,7 +112,7 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-	color: var(--mario-red);
+	color: var(--mario-blue);
 }
 
 h2 a {
@@ -126,7 +135,7 @@ h2 a:hover {
 	left: 50%;
 	transform: translateX(-50%);
 	background-color: var(--good-cell-background);
-	border: 4px solid var(--mario-red);
+	border: 4px solid var(--good-cell-border);
 	padding: 10px;
 	border-radius: 8px;
 	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);

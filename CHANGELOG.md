@@ -1,4 +1,9 @@
 # Changelog
+## Version 4.1.0 (December 29th 2026)
+* Added a new universal header style (hills)
+* Adjusted the use of headers in Mario Party and Emerald Battle Tower Tools
+* Adjusted use of Navigation in Mario Party Tool
+
 ## Version 4.0.1 (December 19th 2026)
 * Added cleaner formatting and images to the Battle Tower Trainer Index
 

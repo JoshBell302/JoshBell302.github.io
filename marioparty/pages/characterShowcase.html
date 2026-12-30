@@ -4,56 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/marioparty/styles/styles.css">
+    <link rel="icon" type="image/png" href="/marioparty/images/items/star.png"/>
     <title>Character Showcase</title>
-    <style>
-        .card-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        justify-content: center;
-    }
-
-    .info-card {
-      display: flex;
-      border: 2px solid #333;
-      border-radius: 12px;
-      overflow: hidden;
-      max-width: 600px;
-      margin: 20px auto;
-      background-color: #f8f8f8;
-      box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    .info-image {
-      width: 150px;
-      height: 150px;
-      object-fit: cover;
-      background-color: #ddd;
-    }
-
-    .info-details {
-        width: 300px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      flex: 1;
-    }
-
-    .info-name {
-      font-size: 40px;
-      font-weight: bold;
-      margin-bottom: 10px;
-      align-items: center;
-    }
-    </style>
 </head>
 
 <body>
     <!-- Create the site header -->
     <div id="siteHeader"></div>
-    <script src="/marioparty/header/loadHeader.js"></script>
+    <script src="/headers/loadHeader.js"></script>
+
+    <!-- Create the site navigation -->
+    <div id="siteNavigation"></div>
+    <script src="/marioparty/navigation/loadNav.js"></script>
+    <div id="headerBuffer"></div>
 
     <h1>
         Character Showcase

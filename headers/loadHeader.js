@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	if (target) {
 		// Load header HTML
-		fetch("/battletowertrainers/header/header.html")
+		fetch("/headers/header.html")
 			.then(res => res.text())
 			.then(html => {
 				target.innerHTML = html;

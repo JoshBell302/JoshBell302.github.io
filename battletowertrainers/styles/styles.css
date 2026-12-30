@@ -1,6 +1,17 @@
+@import url(/headers/headerStyle.css);
+
 :root {
+    /* Header Information */
+    --sky-color: #162a44;
+    --hill-back-color: #184e42;
+    --hill-mid-color: #206c52;
+    --hill-front-color: #2e8a60;
+    --header-text-color: #f8fafc;
+    --header-title-text-color: #ffffff;
+    --title: "Pokemon Emerald Battle Tower Tool";
+    --icon-source: url(/battletowertrainers/images/battle_frontier_hoenn_logo.png);
+
     --background-color: #0f172a;
-    --header-color: #0f252a;
     --card-color: #1e293b;
     --card-border-color: #334155;
     --card-text-color: #94a3b8;
@@ -13,23 +24,19 @@
     --dropdown-text-color: #f8fafc; 
 }
 
-header {
-	width: 100%;
-	box-sizing: border-box;
-	background-color: var(--header-color);
-	color: white;
-	text-align: center;
+.header-logo {
+    background-image: var(--icon-source);
+    background-size: contain;
 }
-header h1 a {
-    font-size: 4.0rem;
+
+.header-title::after {
+    content: var(--title);
+    color: var(--header-title-text-color);
 }
-header h2 a {
-    font-size: 2.0rem;
-}
+
 body { 
     font-family: system-ui, sans-serif; 
     margin: 2rem auto; 
-    padding: 0 1rem; 
     background: var(--background-color);
     color: var(--dropdown-text-color); 
 }
@@ -75,6 +82,7 @@ pre {
 .controls { 
     display: flex; 
     gap: 0.75rem; 
+    padding: 0 1rem; 
     flex-wrap: wrap; 
     margin: 1.25rem 0; 
     align-items: end; 
@@ -88,10 +96,12 @@ pre {
     display: grid; 
     grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
     gap: 1rem; 
+    padding: 0 1rem; 
     margin-top: 1rem; 
 }
 .status {
   white-space: pre-line;
+  padding: 0 1rem; 
 }
 .card { 
     background: var(--card-color); 
