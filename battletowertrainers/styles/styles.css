@@ -1,4 +1,8 @@
 @import url(/headers/headerStyle.css);
+@font-face {
+    font-family: "emeraldFont";
+    src: url("pokemon-emerald.otf") format('opentype');
+}
 
 :root {
     /* Header Information */
@@ -22,6 +26,14 @@
     --copied-button-color: #064e3b;
     --copied-button-text-color: #a7f3d0;
     --dropdown-text-color: #f8fafc; 
+
+    --header-overlay-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cline x1='10' y1='32' x2='54' y2='32' stroke='%23ffffff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23162a44' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E");
+      --header-overlay-opacity: 0.18;
+      --header-overlay-repeat: repeat;
+      --header-overlay-size: 64px 64px;
+      --header-overlay-position: center;
+      --header-overlay-z: 0;
+      --hills-z: 1;
 }
 
 .header-logo {
@@ -32,10 +44,42 @@
 .header-title::after {
     content: var(--title);
     color: var(--header-title-text-color);
+    letter-spacing: 0.05em;
+}
+
+h1 {
+    text-align: center;
+}
+
+.tool {
+    position: relative; /* NEW: anchors the Rayquaza background layer */
+    min-height: 960px;
+    isolation: isolate; /* NEW: keeps z-index: 0 contained inside .tool */
+}
+
+/* NEW: Low-opacity Rayquaza backdrop behind .tool children */
+.tool::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/battletowertrainers/images/rayquaza.png");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 960px 960px;
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* NEW: Keep Homepage heading, article, and cards above Rayquaza */
+.tool > * {
+    position: relative;
+    z-index: 1;
 }
 
 body { 
-    font-family: system-ui, sans-serif; 
+    font-family: "emeraldFont"; 
+    font-size: 1.2rem;
     margin: 2rem auto; 
     background: var(--background-color);
     color: var(--dropdown-text-color); 
@@ -44,11 +88,15 @@ p {
     color:var(--card-text-color); 
     margin-top:0;
 }
+hr {
+    width: 100%;
+}
 label { 
-    font-size: 0.8rem; 
+    font-size: 1.2rem; 
     color: var(--card-text-color); 
 }
 select, button { 
+    font-family: "emeraldFont"; 
     padding: 0.6rem 0.9rem; 
     border-radius: 6px; 
     border: 2px solid var(--card-border-color); 
@@ -57,6 +105,8 @@ select, button {
     font-size: 0.95rem; 
 }
 button.primary { 
+    font-family: "emeraldFont"; 
+    font-size: 1.5rem;
     background: var(--button-color); 
     color: var(--button-text-color); 
     font-weight: 600; 
@@ -100,9 +150,22 @@ pre {
     margin-top: 1rem; 
 }
 .status {
-  white-space: pre-line;
-  padding: 0 1rem; 
+    white-space: pre-line;
+    padding: 0 1rem; 
 }
+
+.welcome-card {
+    background: var(--card-color); 
+    border: 5px solid var(--card-border-color); 
+    border-radius: 8px; 
+    padding: 1rem; 
+    display: flex; 
+    flex-direction: column; 
+    max-width: 725px; 
+    text-align: center; 
+    margin: 1.5rem auto;
+}
+
 .card { 
     background: var(--card-color); 
     border: 5px solid var(--card-border-color); 
@@ -111,12 +174,16 @@ pre {
     display: flex; 
     flex-direction: column; 
 }
+
 .card-header { 
     display: flex; 
     justify-content: space-between; 
     align-items: center; 
-    font-size: 0.75rem; 
+    font-size: 1.25rem; 
     color: var(--card-text-color); 
+}
+.card-header span {
+    padding-bottom: 0.5rem;
 }
 .card-body {
     display: flex;
@@ -136,6 +203,8 @@ pre {
     min-width: 0;
 }
 .copy-btn { 
+    font-family: "emeraldFont"; 
+    font-size: 1.25rem;
     padding: 0.5rem 0.5rem;
     border-radius: 5px; 
     font-weight: 600;
@@ -150,4 +219,28 @@ pre {
     border-color: var(--button-color);
     background: var(--copied-button-color);
     color: var(--copied-button-text-color);
+}
+
+nav {
+	width: 100%;
+	padding: 20px;
+	background-color: var(--hill-back-color);
+}
+
+nav ul {
+	display: flex;
+	justify-content: center;
+	gap: 60px;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+nav ul li a {
+	color: var(--dropdown-text-color);
+	font-size: 24px;
+}
+
+nav ul li a:hover {
+	color: var(--copied-button-text-color);
 }

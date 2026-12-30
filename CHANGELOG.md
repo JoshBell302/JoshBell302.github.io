@@ -1,4 +1,9 @@
 # Changelog
+## Version 4.1.1 (December 30th 2026)
+* Added Navigation to Pokemon Emerald Battle Tower pages
+* Added Homepage and Damage Calc pages (not filled) to the Navigation
+* Added Background Image to Battle Tower pages
+
 ## Version 4.1.0 (December 29th 2026)
 * Added a new universal header style (hills)
 * Adjusted the use of headers in Mario Party and Emerald Battle Tower Tools
