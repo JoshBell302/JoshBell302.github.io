@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/projects/marioparty/styles/styles.css">
+    <link rel="icon" type="image/png" href="/projects/marioparty/images/items/star.png" />
+    <title>Character Dashboard</title>
+</head>
+
+<body>
+    <!-- Create the site header -->
+    <div id="siteHeader"></div>
+    <script src="/headers/loadHeader.js"></script>
+
+    <!-- Create the site navigation -->
+    <div id="siteNavigation"></div>
+    <script src="/projects/marioparty/navigation/loadNav.js"></script>
+
+    <h1 class="page-title">Character Dashboard</h1>
+
+    <div class="cardContainer" id="cardContainer"></div>
+
+    <script type="module">
+        import { createDashboardCards } from "/projects/marioparty/scripts/card.js";
+
+        const grid = document.getElementById("cardContainer");
+        createDashboardCards(grid)
+    </script>
+
+    <!-- Example Player Card -->
+</body>
+
+</html>

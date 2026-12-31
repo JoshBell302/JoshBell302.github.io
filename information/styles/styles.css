@@ -1,0 +1,135 @@
+@import url(/headers/headerStyle.css);
+
+:root {
+    --sky-color: #3693e0;
+    --hill-back-color: #5ea8e6;
+    --hill-mid-color: #86beec;
+    --hill-front-color: #aed3f2;
+    --header-text-color: #f8fafc;
+    --header-title-text-color: #ffffff;
+    --title: "Information";
+    --icon-source: url(/information/information_icon.png);
+
+    --background-color: #2b75b3;
+    --title-color: #f0f8ff;
+    --changelog-background-color: #208681;
+}
+
+.header-logo {
+    background-image: var(--icon-source);
+    background-size: contain;
+}
+
+.header-title::after {
+    content: var(--title);
+    color: var(--header-title-text-color);
+}
+
+body {
+    background: var(--background-color);
+    width: 100%;
+    margin: 0;
+}
+
+nav {
+	width: 100%;
+	padding: 20px;
+	background-color: var(--hill-back-color);
+}
+
+nav ul {
+	display: flex;
+	justify-content: center;
+	gap: 60px;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+nav ul li a {
+	color: white;
+	font-size: 24px;
+}
+
+nav ul li a:hover {
+	text-shadow: 3px 3px 0 #000;
+}
+
+.information-title {
+    text-align: center;
+    color: var(--title-color);
+    padding: 1.5rem;
+    background: var(--sky-color);
+    margin: 0;
+}
+.information-subtitle {
+    text-align: center;
+    color: var(--title-color);
+}
+
+.changelog-feed {
+    max-width: 860px;
+    margin: 2rem auto 4rem;
+    padding: 0 1.25rem 0 2.5rem;
+    border-left: 3px solid var(--hill-front-color);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    box-sizing: border-box;
+}
+
+.release-card {
+    position: relative;
+    background: var(--changelog-background-color);
+    border: 2px solid var(--hill-front-color);
+    border-radius: 12px;
+    padding: 1.5rem 1.5rem;
+    color: var(--title-color);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.release-card::before {
+    content: "";
+    position: absolute;
+    left: -2rem;
+    top: 1.5rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--title-color);
+    border: 3px solid var(--background-color);
+}
+
+.release-card--major {
+    border: 5px solid #ffffff;
+}
+
+.release-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ffffff47;
+}
+
+.release-version, .release-date {
+    margin: 0;
+}
+
+.release-card {
+    overflow: hidden;
+}
+
+.release-list {
+    display: block;
+    padding-left: 1.2rem;
+    margin: 0;
+}
+
+.release-list li {
+    white-space: normal;
+    word-break: break-word;
+    margin-bottom: 0.4rem;
+}

@@ -1,4 +1,9 @@
 # Changelog
+## Version 5.0.0 (December 31st 2026)
+* Updated project directory
+* Added design to Homepage
+* Added Information section (About Me, Resume, Changelog)
+
 ## Version 4.1.2 (December 30th 2026)
 * Small cleanup
 

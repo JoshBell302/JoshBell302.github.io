@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				const version = versionMatch ? `Version ${versionMatch[1]}` : `Version Unknown`;
 
 				// Update the version number in header
-				const versionElement = target.querySelector("header h2");
+				const versionElement = target.querySelector("header h2 a");
 				if (versionElement) {
 					versionElement.textContent = version;
 				}

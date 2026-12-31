@@ -8,7 +8,7 @@
   to each CSS page to be adjusted.
   To make a a Pallete use Google's Gemini's with the Analogous setting 
   by giving a base color to get the idea set
-  https://rb.gy/101bff 
+  https://www.colors.tools/color-wheel/
 
     @import url(/headers/headerStyle.css);
 
@@ -48,7 +48,7 @@ header h1 a {
     color: var(--header-text-color);
     text-decoration: none;
 }
-header h2 {
+header h2 a {
     font-family: "headerFont";
     font-size: 1.0rem;
     color: var(--header-text-color);

@@ -1,0 +1,67 @@
+@import url(/headers/headerStyle.css);
+
+:root {
+    --sky-color: #3693e0;
+    --hill-back-color: #5ea8e6;
+    --hill-mid-color: #86beec;
+    --hill-front-color: #aed3f2;
+    --header-text-color: #f8fafc;
+    --header-title-text-color: #ffffff;
+    --title: "Welcome to my Website";
+    --icon-source: url(/pfp.jpg);
+
+    --background-color: #2b75b3;
+    --title-color: #F0F8FF;
+}
+
+.header-logo {
+    background-image: var(--icon-source);
+    background-size: contain;
+}
+
+.header-title::after {
+    content: var(--title);
+    color: var(--header-title-text-color);
+}
+
+body {
+    background: var(--background-color);
+    width: 100%;
+    margin: 0;
+}
+
+nav {
+	width: 100%;
+	padding: 20px;
+	background-color: var(--hill-back-color);
+}
+
+nav ul {
+	display: flex;
+	justify-content: center;
+	gap: 60px;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+nav ul li a {
+	color: white;
+	font-size: 24px;
+}
+
+nav ul li a:hover {
+	text-shadow: 3px 3px 0 #000;
+}
+
+.information-title {
+    text-align: center;
+    color: var(--title-color);
+    padding: 1.5rem;
+    background: var(--sky-color);
+    margin: 0;
+}
+.information-subtitle {
+    text-align: center;
+    color: var(--title-color);
+}
