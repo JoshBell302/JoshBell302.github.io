@@ -1,4 +1,8 @@
 # Changelog
+## Version 5.0.1 (December 31st 2026)
+* Hotfix: Adjusted header link of version to correctly point to the changelog page
+* Added KEYWORD_RULES to Changelog loader for highlighting key words
+
 ## Version 5.0.0 (December 31st 2026)
 * Updated project directory
 * Added design to Homepage
